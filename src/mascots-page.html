@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проводники</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#E9EFF5;--surface:#fff;--ink:#14233A;--muted:#566880;--line:#CAD6E2;--sky:#DCE7F1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Golos Text",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 16px 48px}
+h1{font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(28px,4vw,38px);margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 24px;max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stage{background:linear-gradient(var(--sky),#EEF4F9);display:flex;justify-content:center;padding:18px 0 0}
+.mascot{width:220px;height:220px}
+.body{padding:16px 18px 20px}
+.body h2{font-family:"Unbounded",sans-serif;font-weight:500;font-size:21px;margin:0}
+.body .who{color:var(--muted);margin:0 0 10px}
+.body .say{background:var(--bg);border-radius:12px;padding:10px 12px;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Наши проводники</h1>
+  <p class="lede">Звери, которые лучше всех живут в горах. Каждый ведёт ученика по своей части пути и появляется во вступлении, на перевалах и в проверке слов.</p>
+  <div class="cards" id="cards"></div>
+</div>
+<script>
+/*@include mascots.js*/
+const lines = {
+  tur: 'Я скачу по скалам легче всех. Секрет простой: шаг за шагом и смотреть на следующий уступ, а не на вершину.',
+  irbis: 'Я живу выше всех в горах и никуда не спешу. Тихо, внимательно, шаг за шагом — так я и забираюсь на любые скалы.',
+  surik: 'Я маленький, но с рюкзаком и флажком! Каждый день понемногу — и вот мы уже на перевале. Пойдём вместе?'
+};
+document.getElementById('cards').innerHTML = Object.entries(MASCOTS).map(([id, m]) => `<article class="card">
+  <div class="stage">${m.svg}</div>
+  <div class="body"><h2>${m.name}</h2><p class="who">${m.who} · ${m.levels}</p><p class="say">«${lines[id]}»</p></div></article>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Teacher codes: never publish (the page only holds their hashes)
+teacher-codes.txt
+# Local builds and tooling
+_site/
+__pycache__/
+.impeccable/

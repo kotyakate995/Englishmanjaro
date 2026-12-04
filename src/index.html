@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Englishmanjaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/*@include style.css*/
+</style>
+</head>
+<body>
+<div class="nojs" id="nojs" role="alert"><b>Карта открылась в режиме просмотра, и здесь она не работает.</b>
+  На iPhone файл из мессенджера или «Файлов» открывается только для просмотра: кнопки и уровни не работают. Попросите у преподавателя ссылку на карту и откройте её в Safari.
+  На Android и компьютере откройте файл в браузере: Chrome, Safari, Firefox или Яндекс Браузер.</div>
+<div class="teacher-banner" id="teacherBanner" hidden>
+  <span><b>Режим преподавателя.</b> Все лагеря открыты для просмотра и демонстрации. Ученикам отправляйте обычный файл «Englishmanjaro.html».</span>
+  <button type="button" class="btn ghost" id="showIntro">Показать вступление</button>
+</div>
+<div class="view-banner" id="viewBanner" hidden>
+  <span>Вы смотрите карту ученика: <b id="viewName"></b>. Только просмотр, ваши отметки не меняются.</span>
+  <button type="button" class="btn ghost" id="exitView">Вернуться к своей карте</button>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Маршрут по грамматике английского · A1 → C2</div>
+      <h1>Englishmanjaro</h1>
+      <p class="lede">Выберите лагерь на горе, чтобы увидеть темы уровня. В каждой теме есть правило, примеры и короткая проверка. В конце лагеря вас ждут Перевал по грамматике и проверка слов.</p>
+    </div>
+    <div class="overall" aria-live="polite">
+      <div class="who"><span id="who"></span> <button type="button" class="linkbtn" id="rename">изменить имя</button></div>
+      <div class="num" id="overallNum"></div>
+      <div class="bar"><i id="overallBar" style="width:0%"></i></div>
+      <button type="button" class="btn primary share" id="shareBtn">Отправить прогресс преподавателю</button>
+    </div>
+  </header>
+
+  <div class="search" role="search">
+    <label class="sr-only" for="topicSearch">Поиск темы</label>
+    <svg class="search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input type="search" id="topicSearch" placeholder="Найти тему: артикли, Present Perfect, пассив…" autocomplete="off" spellcheck="false"
+      role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox" aria-label="Найденные темы" hidden></ul>
+  </div>
+
+  <div class="grid">
+    <section aria-label="Карта уровней">
+      <div class="mapcard">
+        <svg id="map" viewBox="0 0 1000 560" role="group" aria-label="Гора с лагерями по уровням A1–C2">
+          <polygon class="ridge-back" points="0,560 0,430 120,380 230,400 330,300 410,330 470,250 760,190 850,260 1000,300 1000,560"/>
+          <polygon class="ridge" points="0,560 80,470 200,440 300,330 380,300 460,160 520,70 600,170 680,230 760,290 860,380 1000,450 1000,560"/>
+          <polygon class="ridge-shade" points="520,70 600,170 680,230 760,290 860,380 1000,450 1000,560 620,560 560,420 600,300 540,180"/>
+          <polygon class="snow" points="468,148 520,70 588,152 566,142 548,162 528,138 506,160 488,140"/>
+          <path class="trail" d="M180,505 Q370,505 560,455 Q430,425 300,385 Q470,355 640,300 Q560,262 460,222 Q505,170 520,112"/>
+          <g id="walked" class="walked"></g>
+          <line class="flagpole" x1="520" y1="82" x2="520" y2="34"/>
+          <polygon class="flag" points="520,34 552,44 520,54"/>
+          <g id="camps"></g>
+          <g id="climber" class="climber"></g>
+        </svg>
+      </div>
+      <div class="tabs" role="tablist" id="tabs" aria-label="Уровни"></div>
+    </section>
+
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+
+  <footer class="note">
+    <p><b>Как читать карту.</b> <b>≈ ч с нуля</b> у лагеря — примерно столько часов занятий английским нужно от самого начала до этого уровня. Часы накопительные: в каждом новом лагере вы не начинаете с нуля, а продолжаете путь. Сплошная тропа — пройденный путь, кольцо вокруг лагеря — пройденные темы, флаг — взятый перевал.</p>
+    <p><b>Что охватывает карта.</b> Грамматика и словарный запас каждого уровня. Говорение, аудирование и письмо развиваются на уроках, поэтому пройденная карта — это ещё не весь уровень.</p>
+    <p><b>Откуда темы, слова и часы.</b> Темы — по мотивам British Council / EAQUALS Core Inventory, слова — по спискам Oxford 3000 и Oxford 5000 по уровням CEFR (для C2 — продвинутая лексика), всё адаптировано. Часы — ориентир Cambridge English, накопительно от нуля; для A1 — общепринятая оценка. У каждого свой темп.</p>
+    <p><b>Ваш прогресс сохраняется сам</b> в этом браузере на этом устройстве: можно закрыть страницу и браузер, отметки останутся. Пропадут они, только если открыть карту в другом браузере или на другом устройстве, в режиме инкогнито или после очистки истории. На этот случай время от времени нажимайте «Отправить прогресс преподавателю»: по этому тексту прогресс можно восстановить.
+      <span class="footbtns"><button class="reset" id="restoreBtn" type="button">Восстановить прогресс</button><button class="reset" id="codeBtn" type="button">Ввести код преподавателя</button><button class="reset" id="teacherBtn" type="button">Я преподаватель: посмотреть прогресс ученика</button><button class="reset" id="reset" type="button">Начать маршрут заново</button></span></p>
+    <p class="credit">© 2026 Englishmanjaro. Concept &amp; teaching method by Ekaterina Tsvetkova. Built with AI assistance.</p>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet" tabindex="-1"></div>
+</div>
+
+<script>
+/*@include mode.js*/
+/*@include levels.js*/
+/*@include topics-extra.js*/
+/*@include lessons-a1.js*/
+/*@include caves.js*/
+/*@include pass.js*/
+/*@include pass-extra.js*/
+/*@include lessons-a2a.js*/
+/*@include lessons-a2b.js*/
+/*@include lessons-b1x.js*/
+/*@include lessons-b2x.js*/
+/*@include vocab.js*/
+/*@include mascots.js*/
+/*@include codes.js*/
+/*@include app.js*/
+/*@include search.js*/
+</script>
+</body>
+</html>
